@@ -89,3 +89,11 @@ Moment/Moment/Config/Secrets.local.xcconfig
 # AI Automation Scripts
 scripts/update_prd.py
 smart_push.sh
+
+# Eval prompt lab runtime data
+eval/server/data/*.db
+eval/server/data/*.sqlite
+eval/server/data/*.sqlite3
+eval/server/__pycache__/
+eval/server/.venv/
+eval/server/.env

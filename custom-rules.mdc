@@ -20,6 +20,7 @@ During your interaction with the user, if you find anything reusable in this pro
 - Narration Coach integrations must target the `gpt-realtime-mini-2025-10-06` model unless the user requests another.
 - Before shipping realtime-related changes, run a standalone API connectivity test (outside the app) to confirm the specified model responds successfully, using the provided API key.
 - OpenAI realtime expects JSON frames as text (not binary); streaming events now arrive as `response.text.delta` with completion on `response.done` (or `response.text.done`), so handle those variants.
+- **API Token Management**: Never hardcode API tokens in code. Always use environment variables loaded from `.env` files via `python-dotenv`. Create `.env.example` as a template and ensure `.env` is in `.gitignore`. The eval platform uses `AI_BUILDER_TOKEN` from environment variables.
 
 # 🟢 Post-Implementation Summary Protocol: Progress Reports (CRITICAL)
 

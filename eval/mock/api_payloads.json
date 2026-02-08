@@ -1,0 +1,28 @@
+{
+  "start_conversation": {
+    "prompt_id": "v1.0",
+    "recording_ids": ["1", "2"]
+  },
+  "send_message": {
+    "text": "我们没有明确的SLA，都是临时处理。"
+  },
+  "submit_feedback": {
+    "overall_rating": 4,
+    "action_planned": true,
+    "action_description": "补齐监控告警。",
+    "question_feedback": [
+      {
+        "question_order": 1,
+        "question_text": "你们团队对\"可接受的故障恢复时间\"有明确的SLA吗？",
+        "usefulness_score": 5,
+        "feedback_tags": ["很有启发"],
+        "feedback_text": "第一次想到这个维度。"
+      }
+    ]
+  },
+  "create_prompt": {
+    "version": "v1.2",
+    "name": "项目问题挖掘器 - 强化行动",
+    "text": "请基于录音给出明确的行动提问。"
+  }
+}

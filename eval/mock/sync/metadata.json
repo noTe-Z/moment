@@ -1,0 +1,44 @@
+{
+  "recordings": [
+    {
+      "id": "1",
+      "timestamp": "2月7日 14:23",
+      "duration": "02:35",
+      "transcript": "今天数据pipeline又挂了，感觉这个月已经是第三次了。每次都要花半天时间修，真的很烦...",
+      "polishedTranscript": "数据pipeline本月第三次故障，每次都需要半天修复，影响非常明显。",
+      "created_at": "2026-02-07T14:23:00"
+    },
+    {
+      "id": "2",
+      "timestamp": "2月7日 16:45",
+      "duration": "01:42",
+      "transcript": "跟PM开会讨论用户留存的问题，他们想要一个dashboard，但我觉得现在数据质量还不够...",
+      "polishedTranscript": "和PM讨论留存时，产品希望先做dashboard，但我担心数据质量不足。",
+      "created_at": "2026-02-07T16:45:00"
+    },
+    {
+      "id": "3",
+      "timestamp": "2月6日 09:15",
+      "duration": "03:12",
+      "transcript": "昨天想了一下监控的事情，可能需要建立一个更系统的alerting机制，但不知道从哪里开始...",
+      "polishedTranscript": "需要搭建系统化的告警机制，但目前缺少明确的切入点。",
+      "created_at": "2026-02-06T09:15:00"
+    },
+    {
+      "id": "4",
+      "timestamp": "2月5日 18:30",
+      "duration": "02:08",
+      "transcript": "今天又跟那个senior engineer有分歧，他坚持用他的方案，但我觉得长期来看会有问题...",
+      "polishedTranscript": "与资深工程师在方案上产生分歧，我担心他的方案长期不可持续。",
+      "created_at": "2026-02-05T18:30:00"
+    },
+    {
+      "id": "5",
+      "timestamp": "2月5日 11:20",
+      "duration": "01:55",
+      "transcript": "早上review了一下上周的数据，发现周末的用户行为模式跟工作日完全不一样，这个insight挺有意思的...",
+      "polishedTranscript": "周末用户行为与工作日差异很大，这可能是一个有价值的洞察。",
+      "created_at": "2026-02-05T11:20:00"
+    }
+  ]
+}

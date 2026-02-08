@@ -1,0 +1,32 @@
+[
+  {
+    "id": "session-1",
+    "prompt_id": "v1.0",
+    "prompt_version": "v1.0",
+    "recording_ids": ["1", "3", "4"],
+    "conversation_log": [
+      {
+        "role": "ai",
+        "text": "我注意到你在2月7日14:23和2月6日09:15的录音中都提到了数据pipeline的问题。请问：你们团队对\"可接受的故障恢复时间\"有明确的SLA吗？",
+        "recordingRefs": ["2月7日 14:23", "2月6日 09:15"]
+      },
+      {
+        "role": "user",
+        "text": "其实没有明确的SLA，基本上都是出了问题再处理。"
+      }
+    ],
+    "created_at": "2026-02-07T14:30:00",
+    "overall_rating": 4,
+    "action_planned": true,
+    "action_description": "先补齐监控指标，设一个最小可用的告警规则。",
+    "feedback": [
+      {
+        "question_order": 1,
+        "question_text": "你们团队对\"可接受的故障恢复时间\"有明确的SLA吗？",
+        "usefulness_score": 5,
+        "feedback_tags": ["很有启发", "问到了盲区"],
+        "feedback_text": "之前没想过SLA这个概念。"
+      }
+    ]
+  }
+]

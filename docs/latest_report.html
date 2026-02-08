@@ -1,63 +1,69 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh">
 <head>
   <meta charset="UTF-8" />
-  <title>Coach Interaction Refresh</title>
+  <title>AI Prompt 评估平台 - 交付进展</title>
   <style>
-    body { font-family: "SF Pro Text", "Helvetica Neue", Arial, sans-serif; margin: 24px; line-height: 1.6; color: #111; }
+    body { font-family: "SF Pro Text", "Helvetica Neue", Arial, sans-serif; margin: 24px; line-height: 1.65; color: #111; }
     h1 { font-size: 26px; margin-bottom: 8px; }
     h2 { margin-top: 28px; font-size: 18px; }
-    code { background: #f4f4f4; padding: 2px 4px; border-radius: 4px; }
-    pre { background: #f9fafb; padding: 12px; border-radius: 10px; overflow-x: auto; }
-    .pill { display: inline-block; padding: 4px 10px; border-radius: 20px; background: #e8f1ff; color: #1f4b99; font-weight: 600; }
+    code { background: #f4f4f4; padding: 2px 6px; border-radius: 6px; }
+    pre { background: #f9fafb; padding: 14px; border-radius: 12px; overflow-x: auto; }
+    .pill { display: inline-block; padding: 4px 10px; border-radius: 20px; background: #fff0f0; color: #c0392b; font-weight: 600; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+    .card { background: #fafafa; border: 1px solid #eee; border-radius: 12px; padding: 12px 14px; }
   </style>
 </head>
 <body>
-  <h1>Coach Interaction Refresh <span class="pill">AI Assisted Narration</span></h1>
+  <h1>AI Prompt 评估平台交付 <span class="pill">对话锁定 + 历史续聊</span></h1>
 
   <h2>🦅 Bird's Eye View</h2>
-  <p>The realtime logic still lives in <code>Moment/Moment/OpenAIRealtimeCoachService.swift</code>, but the prompt builder now injects an explicit “bridge back to the note” directive so every question ties the last spoken sentence to the note snapshot. On the presentation layer, <code>Moment/Moment/NarrationCoachView.swift</code> mirrors the reference mock (prompt card + CTA, summary chip at the end), while <code>Moment/Moment/LiveSpeechRecognizer.swift</code> now restarts recognition after every pause so the UI always gets a fresh transcript and follow-up question.</p>
+  <p>交互逻辑集中在 <code>eval/web/app.js</code>，现在能够锁定对话 Prompt、从历史对话继续交流，并提供更舒适的 UI 尺寸。后端 <code>eval/server/app.py</code> 扩展了历史会话返回字段与重测接口能力，使“重新测试”和“继续对话”的链路都能闭环。</p>
 
   <h2>🧩 Architecture & State</h2>
-  <ul>
-    <li><strong>Prompt Strategy:</strong> The warmup/follow-up instructions stress: “quote the user’s latest keywords, then point to the next unresolved note bullet.” This guarantees continuity even when the narration stalls.</li>
-    <li><strong>Continuous Listening:</strong> The speech recognizer keeps the audio engine running and respawns <code>SFSpeechRecognitionTask</code> after each final result, so every natural pause funnels into <code>fetchFollowUpPrompt()</code> without the user restarting.</li>
-    <li><strong>UI State:</strong> The view now binds only to <code>currentPrompt</code>, <code>state</code>, and <code>summaryText</code>. Transcript rows were removed, reducing noise and highlighting the guidance card.</li>
-    <li><strong>Control Loop:</strong> The circular mic button still toggles <code>viewModel.toggleSession()</code>; the rest of the scaffolding (alerts, copy toast) remains intact but visually secondary.</li>
-  </ul>
+  <div class="grid">
+    <div class="card">
+      <strong>前端状态</strong>
+      <ul>
+        <li><code>promptLocked</code>：用户发言后锁定 Prompt</li>
+        <li><code>leftPanelMode</code>：录音 / 历史切换</li>
+        <li><code>conversationReadonly</code>：历史只读模式</li>
+        <li><code>historySessionId</code>：当前历史会话</li>
+      </ul>
+    </div>
+    <div class="card">
+      <strong>后端响应</strong>
+      <ul>
+        <li>会话列表新增 <code>promptId</code> / <code>recordingIds</code></li>
+        <li>重测支持 <code>?prompt_id=</code> 参数</li>
+        <li>继续对话可复用 session id</li>
+      </ul>
+    </div>
+  </div>
 
   <h2>⚗️ The Flow</h2>
   <pre>
-User taps “开始练习”
+用户发送第一条消息
         |
         v
-NarrationCoachViewModel
-  - starts speech recognizer
-  - streams transcript chunks
+promptLocked = true
         |
         v
-OpenAIRealtimeCoachService
-  - session.update with note snapshot & language
-  - response.create per warmup/follow-up with bridging directive
+Prompt 下拉框禁用（锁定）
         |
         v
-LiveSpeechRecognizer
-  - streams partial text continuously
-  - each final chunk triggers next prompt request
+历史会话可选择“继续对话”
         |
         v
-OpenAI Realtime (gpt-realtime-mini-2025-10-06)
-  - emits response.text.delta ... response.done
-        |
-        v
-Prompt card updates inline, summary card appears after “结束练习”
+加载历史 session -> 回到对话实验输入框继续
   </pre>
 
   <h2>🕹 Usage</h2>
   <ul>
-    <li>Tap “开始练习”：the card immediately streams the first bridging hint that references the note.</li>
-    <li>Whenever you pause, the next question reuses your last words to pull in the next note bullet so you never lose context.</li>
-    <li>Tap “结束练习”：the coach summarizes the full narration and the summary card is revealed with a copy action.</li>
+    <li>在对话实验中发送消息后，Prompt 下拉框会锁定，避免中途切换。</li>
+    <li>在历史列表或 Prompt 详情内点击“继续对话”，会进入可继续输入的聊天界面。</li>
+    <li>重测按钮支持指定 Prompt 版本，输出的新会话会写入历史列表。</li>
+    <li>聊天输入框支持根据内容自动增高，组件整体字号更大。</li>
   </ul>
 </body>
 </html>
